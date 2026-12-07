@@ -10,8 +10,8 @@ I run a dozen Indeed job alerts ("data analyst", "business analyst", "data entry
 
 On the first run, the script read 541 job listings from two days of alerts. **282 of them (52%) were repeats.** Every listing after that is checked against everything I've already been sent.
 
-<!-- Add a cropped screenshot of a digest email here (hide your email address):
-![Example digest](docs/digest.png) -->
+<img width="804" height="708" alt="Example 1" src="https://github.com/user-attachments/assets/8c9d0d16-efd4-4d3d-afbf-0625f24474f1" />
+<img width="1920" height="911" alt="Example 2" src="https://github.com/user-attachments/assets/2ee1ad3d-1436-4e3e-a553-4947d11692ca" />
 
 ## What it does
 
