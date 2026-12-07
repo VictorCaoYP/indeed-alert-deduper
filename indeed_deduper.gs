@@ -246,6 +246,10 @@ function maxHourlyPay_(salary) {
 
 function alertName_(subject, from) {
   if (/match\.indeed\.com/i.test(from || '')) return 'Recommended for you';
+  // "ANALYST II at Dept. of Public Health. 28 more government jobs in Santa Clara, CA"
+  const more = subject.match(/\d+ more (.+?) jobs? in (.+)$/i);
+  if (more) return `${more[1]} in ${more[2]}`;
+  // "data analyst in Santa Clara, CA: Business Analyst at BCD Travel"
   const i = subject.indexOf(': ');
   return i > -1 ? subject.slice(0, i) : subject;
 }
