@@ -49,7 +49,7 @@ Every 4 hours, on Google's servers (my computer doesn't need to be on):
 
 Other tools: `checkParser` re-runs the read test at any time, and `cancelBackfill` abandons a paused backfill.
 
-**Upgrading from an earlier version:** replace all the code and save. Nothing else to run. The Sheet adds any new columns on the next run.
+**Upgrading from an earlier version:** replace all the code and save. Nothing else to run, and don't run `stop` or `backfill` to upgrade. The Sheet adds any new columns on the next run.
 
 ## Settings
 
@@ -86,7 +86,7 @@ The **Note** column explains why a job went in the "Check before applying" secti
 - **Closed jobs:** The script can't tell whether a job has closed. That would mean loading Indeed's job pages, which block scripts. Posting age is used as a stand-in.
 - **Applications have no job ID:** Indeed Apply confirmation emails don't include the job ID, so applications are matched on title + company + location. Uncertain matches are shown with a note rather than hidden.
 - **Only job-alert emails:** "Recommended for you" emails (match.indeed.com) use a different single-job format, so the script leaves them alone.
-- **Format changes:** If Indeed changes its email format, parsing can break. Those emails stay in the inbox under `Indeed-Needs-Review`, so nothing is lost.
+- **Format changes:** If Indeed changes its email format, parsing can break. Those emails stay in the inbox under `Indeed-Needs-Review`, so nothing is lost. This already happened once: in December 2026 Indeed changed its subject lines, and v4.2 now reads alert names from the email body instead.
 
 ## Privacy
 
@@ -103,4 +103,6 @@ I built this with Claude (AI-assisted development). I defined what it needed to 
 
 - **v4.1:** tested an alternative revision (v5) against my real emails. Kept its improvements: `preview`, exact sender checks, stopping instead of starting a new Sheet, never archiving a thread that holds my own reply, more reliable posting-age reading, keeping the latest pay when a job repeats, re-checking hidden jobs, and storing text safely in the Sheet. Left out two of its changes after the replay showed problems: matching sponsored listings by link (their links change in every email, so the same ads kept coming back), and scheduling only after a successful first run (a failed run left no schedule at all).
 
-Each version is tested before release with a simulated Gmail and Google Sheet. For v4.1 that was 13 real alert emails from 10 different alerts (193 jobs, all read completely), the same emails replayed in the order they arrived, and 84 test cases. The test suite was also checked by deliberately breaking each protection and confirming a test fails.
+- **v4.2:** Indeed changed its subject lines ("Business Analyst at WEVO and 17 more new jobs"), so the digest's group headings showed job titles instead of alert names. Alert names now come from the email body ("10 new data analyst jobs in Santa Clara, CA"). Also fixed titles that showed "&lt;" instead of "<".
+
+Each version is tested before release with a simulated Gmail and Google Sheet. For v4.2 that was 14 real alert emails from 10 different alerts, in both subject formats (203 jobs, all read completely), the same emails replayed in the order they arrived, and 89 test cases. The test suite was also checked by deliberately breaking each protection and confirming a test fails.
